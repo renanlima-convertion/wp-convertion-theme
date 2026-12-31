@@ -8,7 +8,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="screen-reader-text" href="#conteudo"><?php esc_html_e( 'Ir para o conteúdo', 'convertion-wp-tema-base' ); ?></a>
+<a class="screen-reader-text" href="#conteudo"><?php esc_html_e( 'Skip to content', 'convertion-base' ); ?></a>
 <?php do_action( 'convertion_base_before_header' ); ?>
 <?php do_action( 'convertion_base_before_region', 'navigation', cvtb_context() ); ?>
 <header class="cv-wrap cv-top">
@@ -18,7 +18,7 @@ if ( ! cvtb_slot( 'navigation' ) ) {
 	if ( has_custom_logo() ) {
 		the_custom_logo();
 	} else {
-		printf( '<a class="cv-brand" href="%s">%s</a>', esc_url( home_url( '/' ) ), esc_html( get_bloginfo( 'name' ) ?: __( 'Início', 'convertion-wp-tema-base' ) ) );
+		printf( '<a class="cv-brand" href="%s">%s</a>', esc_url( home_url( '/' ) ), esc_html( get_bloginfo( 'name' ) ?: __( 'Home', 'convertion-base' ) ) );
 	}
 	foreach ( array( 'header_primary', 'header_secondary', 'header_auxiliary', 'mobile_primary' ) as $menu ) {
 		cvtb_menu( $menu );

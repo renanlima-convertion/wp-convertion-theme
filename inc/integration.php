@@ -39,36 +39,6 @@ function cvtb_ready() {
 		&& cvtb_version_ok( $status['contract_version'] ?? '' );
 }
 
-function cvtb_notice() {
-	if ( ! current_user_can( 'switch_themes' ) || cvtb_ready() ) {
-		return;
-	}
-	require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	$file = apply_filters( 'convertion_base_editor_file', 'convertion-editor-visual/convertion-editor-visual.php' );
-	$found = is_string( $file ) && isset( get_plugins()[ $file ] );
-	$active = $found && is_plugin_active( $file );
-	$message = __( 'Convertion Visual ausente. O tema usa a apresentação padrão.', 'convertion-wp-tema-base' );
-	$url = '';
-	if ( $active ) {
-		$message = __( 'Convertion Visual incompatível. É necessário o contrato 1.x.', 'convertion-wp-tema-base' );
-	} elseif ( $found ) {
-		$message = __( 'Convertion Visual inativo. O tema usa a apresentação padrão.', 'convertion-wp-tema-base' );
-		if ( current_user_can( 'activate_plugin', $file ) ) {
-			$url = wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $file ) ), 'activate-plugin_' . $file );
-			$label = __( 'Ativar Convertion Visual', 'convertion-wp-tema-base' );
-		}
-	} elseif ( current_user_can( 'upload_plugins' ) ) {
-		$url = admin_url( 'plugin-install.php?tab=upload' );
-		$label = __( 'Instalar pelo ZIP oficial de fonte verificada', 'convertion-wp-tema-base' );
-	}
-	echo '<div class="notice notice-warning"><p>' . esc_html( $message );
-	if ( $url ) {
-		echo ' <a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
-	}
-	echo '</p></div>';
-}
-add_action( 'admin_notices', 'cvtb_notice' );
-
 function cvtb_plan() {
 	static $plan;
 	if ( isset( $plan ) ) {

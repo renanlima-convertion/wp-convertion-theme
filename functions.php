@@ -10,4 +10,3 @@ require_once CONVERTION_BASE_DIR . '/inc/setup.php';
 require_once CONVERTION_BASE_DIR . '/inc/assets.php';
 require_once CONVERTION_BASE_DIR . '/inc/integration.php';
 require_once CONVERTION_BASE_DIR . '/inc/contract.php';
-require_once CONVERTION_BASE_DIR . '/inc/updates.php';
