@@ -1,0 +1,52 @@
+/*
+Theme Name: WP Convertion Theme
+Author: Convertion WP
+Description: Tema institucional minimalista, compatível com o editor de blocos nativo.
+Version: 1.0.1
+Update URI: https://github.com/renanlima-convertion/wp-convertion-theme
+Requires at least: 6.6
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: convertion-wp-tema-base
+*/
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere}
+.cv-wrap{max-width:76rem;padding:clamp(1rem,3vw,2.5rem);margin:auto}
+.cv-full{max-width:none}
+.cv-top,.cv-bottom,.cv-top .menu,.cv-bottom .menu{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.cv-top{border-bottom:1px solid #ddd}
+.cv-bottom{border-top:1px solid #ddd}
+.cv-brand{font-size:1.3rem;font-weight:700;margin-inline-end:auto}
+.menu,.sub-menu{list-style:none;margin:0;padding:0}
+.sub-menu{padding-inline-start:1em}
+.menu a{display:inline-block;padding-block:.45rem}
+.cv-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem 1%}
+.cv-grid>*,.cv-top>*,.cv-bottom>*,.menu li{min-width:0;grid-column:1/-1}
+.cv-top:has(.cv-mobile_primary) .cv-header_primary{display:none}
+@media(min-width:60rem){
+.cv-top:has(.cv-header_primary) .cv-mobile_primary{display:none}
+.cv-top:has(.cv-mobile_primary) .cv-header_primary{display:block}
+.cv-right>main{grid-column:1/9}
+.cv-right>aside{grid-column:10/13}
+.cv-left>main{grid-column:5/13;grid-row:1}
+.cv-left>aside{grid-column:1/4;grid-row:1}
+}
+img,video,iframe,svg,input,textarea,select,button,figure,.wp-caption,form,label{max-width:100%}
+img,video{height:auto}
+figure{margin-inline:0}
+pre,.wp-block-table,table{overflow:auto;max-width:100%}
+table{display:block}
+input,button,textarea,select{font:inherit;padding:.4em}
+article{margin-block:2rem}
+article time{display:block}
+article .post-categories{padding-inline-start:1rem}
+.alignleft{float:left;margin-right:1rem}
+.alignright{float:right;margin-left:1rem}
+.aligncenter{display:block;margin:auto}
+.alignwide,.alignfull{width:100%;margin-inline:0}
+article::after{content:"";display:block;clear:both}
+.screen-reader-text:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.page-numbers{display:inline-block;padding:.5rem}
+.cv-grid nav[aria-label] [aria-current="page"]:not(.page-numbers)::before{content:" / "}
