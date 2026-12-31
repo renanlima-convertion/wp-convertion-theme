@@ -1,5 +1,5 @@
 === Convertion Base ===
-Contributors: CONFIRMAR_USUARIO_WORDPRESS_ORG
+Contributors: renandelgadodelima
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
